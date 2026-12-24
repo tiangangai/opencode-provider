@@ -33,9 +33,12 @@ Every model file is marked DRAFT. Before an upstream PR:
 
 ## Scope
 
-Only the 14 confirmed open-weight LLMs shared with the Dify plugin v0.1.0 catalog
-(`tiangangai/dify-provider-plugin`, `model-catalog/models.yaml`). Closed-source flagships are
-allowed by models.dev but excluded here until the product owner decides otherwise.
+All 25 on-sale text models of the Token 工厂 category page
+(https://www.tiangangaitp.com/ai-market/model?categorySecondIds=2&sortType=smart), confirmed by the
+product owner on 2026-12-24: 24 chat LLMs (open-weight and closed-source flagships alike) plus
+`qwen3-rerank` (v2-only reranking). This intentionally diverges from the Dify plugin's
+14-model open-weight-only catalog; models.dev has no open-weights restriction.
+Evidence snapshot: `docs/evidence/token-factory-catalog-25-2026-12-24.json`.
 
 ## Rules
 

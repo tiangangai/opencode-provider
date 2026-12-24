@@ -16,7 +16,7 @@ Management records (STATUS/ISSUES/VERSIONS/DECISIONS) live in the private extend
 1. **Never guess upstream schema.** Verify against `packages/core/src/schema-v2.ts` and
    `AGENTS.md` in a models.dev checkout. Every model file starts with `schema = 2`; filename
    is the model ID; no `id` field inside TOML.
-2. **Override-only provider files.** All 14 models are non-first-party: they must use
+2. **Override-only provider files.** All 25 models are non-first-party: they must use
    `base_model = "<lab>/<model>"` and only state real differences (cost, reasoning controls,
    cache, status, narrowed modalities/limits). Never restate inherited fields.
 3. **Evidence for every value.** Sources go in leading header comments (sync strips mid-file
@@ -26,8 +26,10 @@ Management records (STATUS/ISSUES/VERSIONS/DECISIONS) live in the private extend
 4. **DRAFT markers stay until verified.** Do not remove `# DRAFT` headers or submit upstream
    without explicit human approval.
 5. Never commit secrets, `.env`, local absolute paths, `node_modules`, or build output.
-6. Keep the model set in sync with `tiangangai/dify-provider-plugin` `model-catalog/models.yaml`
-   unless the product owner approves a divergence (e.g. closed-source models on OpenCode only).
+6. Model set = the 25 on-sale text models of the Token 工厂 category page (product owner approved
+   2026-12-24, including closed-source flagships and qwen3-rerank). This diverges from the Dify
+   plugin's 14-model open-weight catalog by design; track the factory catalog API as the source
+   (`docs/evidence/` snapshots) and record any further scope change in the management repo.
 
 ## Validation (in a models.dev checkout with these files copied in)
 
