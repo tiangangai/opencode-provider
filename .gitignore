@@ -1,0 +1,15 @@
+# Dependencies / build output
+node_modules/
+dist/
+.sync/
+
+# Local credentials & env
+.env
+.env.*
+*.key
+
+# OS / editor noise
+.DS_Store
+__pycache__/
+*.pyc
+.venv*/

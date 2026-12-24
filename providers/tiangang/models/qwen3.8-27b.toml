@@ -1,0 +1,16 @@
+# DRAFT — not yet submitted upstream. Pending before PR:
+#   1. USD prices from https://www.tiangangaitp.com Token 工厂 model pages (CNY -> USD, note rate/date here).
+#   2. Live probe of reasoning controls on api.tiangangaitp.com with a Token API key.
+#   3. structured_output / cache confirmation (response_format json_object is documented generically at
+#      https://docs.tiangangaitp.com/market/api/OpenAI/Chat/index, accessed 2026-12-24).
+# Context/tool/vision facts carried from tiangangai/dify-provider-plugin model-catalog/models.yaml
+# (main 5cb146f, verified 2026-12-10); lab metadata inherited via base_model.
+# Reasoning baseline: Controls per alibaba first-party entry minus budget (no reasoning-budget field documented on Tiangang); engy peer serves toggle + low/medium/xhigh. Tiangang docs document chat_template_kwargs.enable_thinking.
+schema = 2
+base_model = "alibaba/qwen3.8-27b"
+
+[capabilities]
+reasoning = { supported = true, toggle = true, effort = ["low", "medium", "xhigh"] }
+
+[api.chat-completions]
+compatibility = { reasoning_field = "reasoning_content" }
