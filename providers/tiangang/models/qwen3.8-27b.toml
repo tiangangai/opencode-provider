@@ -1,4 +1,4 @@
-# DRAFT — reasoning controls still need a live probe on api.tiangangaitp.com before upstream PR.
+# DRAFT — serving status unconfirmed: chat 404 x4 on 2026-12-24 while listed on_sale; keep pending product-owner check.
 # Prices: https://www.tiangangaitp.com Token 工厂 catalog API
 #   GET /gateway/v1/modelGoods/getModelGoods4ConsolePage?categorySecondId=2 (public, accessed 2026-12-24;
 #   snapshot in docs/evidence/token-factory-catalog-2026-12-24.json). Effective pay-as-you-go price
@@ -7,7 +7,7 @@
 #   rate USD/CNY 6.7040 of 2026-12-24 (http://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026122409002184597/index.html).
 # Context/tool/vision facts carried from tiangangai/dify-provider-plugin model-catalog/models.yaml
 # (main 5cb146f, verified 2026-12-10); lab metadata inherited via base_model.
-# Reasoning baseline: Controls per alibaba first-party entry minus budget (no reasoning-budget field documented on Tiangang); engy peer serves toggle + low/medium/xhigh. Tiangang docs document chat_template_kwargs.enable_thinking.
+# Reasoning (live 2026-12-24): NOT live-probed: chat completions returned upstream 404 four times on 2026-12-24 (scheduler_error) although /v1/models lists it and the factory page sells it. Controls kept from alibaba first-party + engy peer baseline; model kept pending product-owner confirmation of serving status.
 schema = 2
 base_model = "alibaba/qwen3.8-27b"
 
