@@ -2,34 +2,37 @@
 
 Tiangang AI (天罡智算) provider catalog for [OpenCode](https://opencode.ai/) / [models.dev](https://models.dev/), plus integration tooling.
 
-- **Upstream target**: [anomalyco/models.dev](https://github.com/anomalyco/models.dev) (`dev` branch). "Listing" = a merged PR adding `providers/tiangang/`; OpenCode's `/connect` list then shows Tiangang AI automatically.
+- **Upstream target**: [anomalyco/models.dev](https://github.com/anomalyco/models.dev) (`dev` branch). "Listing" = merged PRs adding `providers/tiangang/` and `providers/tiangang-token-plan/`; OpenCode's `/connect` list then shows both entries automatically.
 - **This repo is the source of truth** for our TOML files, evidence and scripts. The upstream PR is made from a fork (`luyulongtg/models.dev`); files here are copied into the fork per PR.
 - **Management records** (status, issues, versions, decisions) live in the private extend-ops repo, not here.
 
 ## Layout
 
 ```
-providers/tiangang/          Token API (按量计费) provider — draft
+providers/tiangang/          Token API (按量计费) provider
   provider.toml              openai-compatible, api.tiangangaitp.com/v1
   logo.svg                   official brand mark (gradient, ASCII ids)
-  models/*.toml              14 override-only model files (schema = 2, base_model refs)
+  models/*.toml              24 override-only model files (23 chat + qwen3-rerank v2-only)
+providers/tiangang-token-plan/   Token Plan (订阅套餐) provider
+  provider.toml              openai-compatible, token-plan.tiangangaitp.com/v1
+  logo.svg                   same brand mark
+  models/*.toml              5 subscription models, price = 0 (MiniMax/Alibaba plan precedent)
 docs/                        verification evidence and upstream PR notes
 scripts/                     catalog helpers (planned)
 ```
 
-`providers/tiangang-token-plan/` (subscription endpoint, separate key) is planned as a second
-provider entry, following the MiniMax / Alibaba / Tencent "API + Token Plan" precedent on
-models.dev. Its model scope is pending product-owner confirmation.
+Token Plan scope was verified live on 2026-12-24 with a subscription key: `/v1/models` returns
+exactly kimi-k3.1-pro, deepseek-v4.1-flash-1214, glm-5.4, MiniMax-M4, qwen4-max. Subscription
+quota settles in points, so per-token prices are 0, following the MiniMax / Alibaba Token Plan
+precedent on models.dev.
 
-## Status: DRAFT — do not submit yet
+## Status: ready for review — one model pending
 
-Every model file is marked DRAFT. Before an upstream PR:
+Live probes completed 2026-12-24 (see `docs/evidence/live-probe-2026-12-24.md`). Remaining:
 
-1. **USD prices** per model from the Token 工厂 pages (CNY → USD; note rate/date in the file header).
-2. **Live probe** of reasoning controls with a Token API key (files currently carry lab/peer baselines).
-3. `structured_output` / cache behavior confirmation.
-4. `bun validate` and `bun run v1:check` pass in a models.dev checkout with these files copied in.
-5. End-to-end check: `OPENCODE_MODELS_PATH=dist/_api.json opencode` → connect → chat / tool call / vision.
+1. `qwen3.8-27b` (DRAFT): gateway supplier outage during probes; re-probe before PR, hold back if still failing.
+2. End-to-end check: `OPENCODE_MODELS_PATH=dist/_api.json opencode` → connect → chat / tool call / vision.
+3. Human approval, then upstream PRs (tiangang first, tiangang-token-plan second).
 
 ## Scope
 
