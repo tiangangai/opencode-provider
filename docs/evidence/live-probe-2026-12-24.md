@@ -19,11 +19,14 @@ Token Plan discounts", a different concept.
 - `kimi-k2.7-code`: chat → HTTP 502 `upstream_unavailable` (upstream 404). Listed in
   /v1/models and on_sale on the factory page, but not callable → **removed from catalog**
   (upstream restricted-models rule). Same failure Dify saw on 2026-12-10.
-- `qwen3.8-27b`: chat → upstream 404 **six times across ~35 min** (17:0x–17:3x CST), plus
+- `qwen3.8-27b`: chat → upstream 404 **six times across ~35 min** (17:0x–17:3x CST 12-24), plus
   scheduler errors `no_available_provider: all candidate supplier instances for
   default/qwen3.8-27b are circuit-broken or quota-exhausted`. Product owner confirmed
-  (17:35) the model is still on sale → gateway-side supplier outage/circuit-break, not a
-  delisting. Kept as DRAFT; re-probe before PR, hold back from PR#1 if still failing.
+  (17:35) the model is still on sale → gateway-side supplier outage, not a delisting.
+  **Recovered by 2026-12-25 09:35 CST**: full probe passed — effort none/thinking.type/
+  enable_thinking=false all off; low/medium/high/xhigh accepted (minimal/max aliases);
+  json_object bare JSON; tool call OK; vision OK with public URL and 64×64 data-URI PNG
+  (1×1/8×8 data-URIs rejected upstream = minimum image size). DRAFT removed.
   Token Plan endpoint correctly rejects it (not in subscription).
 - All other 22 chat models: baseline chat HTTP 200.
 - `qwen3-rerank`: POST /v1/rerank HTTP 200, ranked results + usage. Kept (v2_only).

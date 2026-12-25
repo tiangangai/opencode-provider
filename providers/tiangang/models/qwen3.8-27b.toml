@@ -1,8 +1,6 @@
-# DRAFT — product owner confirms the model is on sale (2026-12-24 17:35), but chat probes failed
-# across ~35 minutes the same day: upstream 404 x6 plus scheduler errors "no_available_provider:
-# all candidate supplier instances for default/qwen3.8-27b are circuit-broken or quota-exhausted".
-# Looks like a gateway-side supplier outage/circuit-break, not a delisting. Re-probe before PR;
-# if still failing at PR time, hold this file back and add it in a follow-up PR once serving recovers.
+# Serving recovered by 2026-12-25 09:35 CST after a gateway supplier outage on 2026-12-24
+# (upstream 404 x6 + "all candidate supplier instances ... circuit-broken or quota-exhausted";
+# product owner confirmed on sale throughout). Live-probed on api.tiangangaitp.com 2026-12-25.
 # Prices: https://www.tiangangaitp.com Token 工厂 catalog API
 #   GET /gateway/v1/modelGoods/getModelGoods4ConsolePage?categorySecondId=2 (public, accessed 2026-12-24;
 #   snapshot in docs/evidence/token-factory-catalog-2026-12-24.json). Effective pay-as-you-go price
@@ -11,14 +9,20 @@
 #   rate USD/CNY 6.7040 of 2026-12-24 (http://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026122409002184597/index.html).
 # Context/tool/vision facts carried from tiangangai/dify-provider-plugin model-catalog/models.yaml
 # (main 5cb146f, verified 2026-12-10); lab metadata inherited via base_model.
-# Reasoning baseline (NOT live-probed yet): alibaba first-party entry minus budget + engy peer
-# (toggle + low/medium/xhigh). Tiangang docs document chat_template_kwargs.enable_thinking as the
-# generic switch. Must be live-probed once the supplier outage clears.
+# Reasoning (live 2026-12-25): effort none / thinking.type disabled / chat_template_kwargs.enable_thinking=false
+# all turn reasoning off (rt absent); low rt=242 / medium 230 / high 134 / xhigh 93 single-sample
+# (all accepted; minimal/max accepted as aliases). Authored toggle + low/medium/xhigh per alibaba
+# first-party minus budget and engy peer; no reasoning-budget field documented on Tiangang.
+# structured_output: response_format json_object returned bare JSON (live 2026-12-25).
+# Vision: image_url with a public URL and with a 64x64 data-URI PNG both answered correctly
+# (live 2026-12-25); 1x1/8x8 data-URI PNGs were rejected upstream (400) — minimum image size,
+# not a modality limit. Tool call verified (get_weather function, live 2026-12-25).
 schema = 2
 base_model = "alibaba/qwen3.8-27b"
 
 [capabilities]
 reasoning = { supported = true, toggle = true, effort = ["low", "medium", "xhigh"] }
+structured_output = true
 
 [api.chat-completions]
 compatibility = { reasoning_field = "reasoning_content" }
